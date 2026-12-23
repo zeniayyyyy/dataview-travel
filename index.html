@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>年轻人去哪儿？全国大学生旅游偏好图鉴</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fffaf0; --paper:#fdf9ff; --card:#ffffff;
+  --ink:#3d2c52; --muted:#8a7a9e;
+  --grape:#7c4a9e; --grape-d:#5f357d; --grape-l:#efe3fa; --lav:#d9c2f2;
+  --soda:#1fb6a6; --soda-l:#d9f4ef; --sky:#4aa8e0; --sky-l:#e1f0fc;
+  --peach:#ff9e5e; --peach-l:#ffecd9; --pink:#ff7fa5; --pink-l:#ffe3ec;
+  --sun:#ffc94d;
+  --sans:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  --cute:"ZCOOL KuaiLe","Noto Sans SC",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--sans);background:var(--cream);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  background-image:radial-gradient(rgba(124,74,158,.13) 1.6px,transparent 1.7px);
+  background-size:26px 26px;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer;min-height:36px}
+::selection{background:var(--lav);color:var(--grape-d)}
+
+/* route progress with little plane */
+#route{position:fixed;top:0;left:0;right:0;height:22px;z-index:70;pointer-events:none}
+#route .line{position:absolute;top:10px;left:14px;right:14px;border-top:3px dashed rgba(124,74,158,.28);border-radius:99px}
+#route .done{position:absolute;top:10px;left:14px;width:0;border-top:3px dashed var(--grape)}
+#plane{position:absolute;top:1px;left:14px;width:26px;height:20px;transform:translateX(-50%);transition:left .15s linear}
+#plane svg{width:100%;height:100%;display:block}
+
+/* floating pill nav */
+header.top{position:sticky;top:26px;z-index:60;padding:0 14px}
+.nav-pill{max-width:1020px;margin:0 auto;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+  border:2px solid var(--grape-l);border-radius:999px;box-shadow:0 10px 28px rgba(95,53,125,.13);
+  display:flex;align-items:center;gap:6px;padding:7px 10px 7px 16px;flex-wrap:wrap;justify-content:center}
+.brand{font-family:var(--cute);font-size:19px;color:var(--grape-d);white-space:nowrap;margin-right:4px}
+.brand i{font-style:normal;color:var(--soda)}
+.nav-pill .chip{background:none;border:0;border-radius:999px;padding:7px 11px;font-size:13px;font-weight:700;color:var(--muted)}
+.nav-pill .chip:hover{background:var(--grape-l);color:var(--grape-d)}
+.nav-pill .chip.active{background:var(--grape);color:#fff}
+.motion-btn{margin-left:auto;background:var(--soda-l);border:0;border-radius:999px;padding:8px 14px;
+  font-weight:900;font-size:13px;color:#0d7a6e;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.motion-btn .bub{width:10px;height:10px;border-radius:50%;background:var(--soda);box-shadow:0 0 0 3px rgba(31,182,166,.25)}
+body.no-motion .motion-btn{background:#eee7f5;color:var(--muted)}
+body.no-motion .motion-btn .bub{background:#c9b8dd;box-shadow:none}
+
+main{max-width:1020px;margin:0 auto;padding:0 18px}
+section{padding:64px 0 30px;scroll-margin-top:130px;position:relative}
+
+/* reveal: pop in like a sticker */
+.rv{transform:translateY(18px) rotate(.5deg) scale(.99);transition:transform .65s cubic-bezier(.2,1.4,.4,1)}
+.rv.in{transform:none}
+body.no-motion .rv{transform:none;transition:none}
+@media (prefers-reduced-motion:reduce){.rv{transform:none;transition:none}html{scroll-behavior:auto}
+  .cloud,.floaty{animation:none!important}}
+
+/* washi tape */
+.tape{position:relative}
+.tape::before{content:"";position:absolute;top:-14px;left:50%;transform:translateX(-50%) rotate(-3deg);
+  width:118px;height:26px;background:rgba(255,201,77,.55);border-left:2px dashed rgba(255,255,255,.7);
+  border-right:2px dashed rgba(255,255,255,.7);border-radius:3px;z-index:3}
+.tape.mint::before{background:rgba(31,182,166,.35)}
+.tape.pink::before{background:rgba(255,127,165,.4)}
+.tape.lav::before{background:rgba(180,140,230,.4)}
+
+/* ---------- hero: journal cover ---------- */
+.hero{padding-top:52px;text-align:center}
+.cover{position:relative;background:var(--card);border-radius:36px;padding:58px 34px 40px;
+  box-shadow:0 22px 48px rgba(95,53,125,.14);overflow:hidden}
+.cover .scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:190px;opacity:.5;pointer-events:none}
+.cover>*{position:relative;z-index:2}
+.hello{display:inline-block;background:var(--pink-l);color:#c2436f;font-weight:900;font-size:14px;
+  padding:8px 18px;border-radius:999px;transform:rotate(-2deg)}
+.hero h1{font-family:var(--cute);font-weight:400;font-size:clamp(52px,11vw,104px);line-height:1.15;margin:22px 0 6px;color:var(--grape-d)}
+.hero h1 .mark{background:linear-gradient(transparent 58%,#ffe29a 58%,#ffe29a 92%,transparent 92%);padding:0 .08em}
+.hero h1 .q{color:var(--pink)}
+.hero .sub{font-size:clamp(16px,3vw,21px);font-weight:900;color:var(--ink)}
+.hero .sub span{color:var(--soda)}
+.hero .who{margin-top:14px;color:var(--muted);font-size:14px;line-height:1.8}
+.cloud{position:absolute;z-index:1;animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-8px)}to{transform:translateX(14px)}}
+body.no-motion .cloud{animation:none}
+.floaty{animation:floaty 3.4s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+body.no-motion .floaty{animation:none}
+
+.bubbles{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:38px 6px 0;text-align:left}
+.bubble{border-radius:30px;padding:26px 28px;position:relative}
+.bubble.a{background:var(--grape-l);transform:rotate(-1.2deg)}
+.bubble.b{background:var(--sky-l);transform:rotate(1.1deg)}
+.bubble .n{font-family:var(--cute);font-size:clamp(46px,8vw,72px);line-height:1}
+.bubble.a .n{color:var(--grape)} .bubble.b .n{color:var(--sky)}
+.bubble .lab{font-weight:900;font-size:18px;margin-top:8px}
+.bubble p{margin:4px 0 0;color:var(--muted);font-size:14px;line-height:1.7}
+.bubble .sticker{position:absolute;top:-20px;right:18px;width:52px;height:52px;background:#fff;border-radius:50%;
+  display:grid;place-items:center;box-shadow:0 8px 18px rgba(95,53,125,.16)}
+.bubble .sticker svg{width:30px;height:30px}
+
+.stickies{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 6px 0;text-align:left}
+.sticky{border-radius:6px 6px 22px 6px;padding:20px 20px 16px;box-shadow:0 12px 24px rgba(95,53,125,.10)}
+.sticky:nth-child(1){background:#fff3c9;transform:rotate(-1.6deg)}
+.sticky:nth-child(2){background:var(--soda-l);transform:rotate(1.2deg)}
+.sticky:nth-child(3){background:var(--pink-l);transform:rotate(-.8deg)}
+.sticky .n{font-family:var(--cute);font-size:38px;line-height:1.1}
+.sticky:nth-child(1) .n{color:#c98a00}.sticky:nth-child(2) .n{color:#0d7a6e}.sticky:nth-child(3) .n{color:#c2436f}
+.sticky p{margin:4px 0 0;font-size:13px;line-height:1.7;color:#6d5b82;font-weight:700}
+.hero-lead{max-width:38em;margin:36px auto 0;font-size:17px;line-height:1.9;text-align:center}
+.hero-lead b{color:var(--grape)}
+.go-btn{display:inline-flex;align-items:center;gap:10px;margin-top:24px;background:var(--grape);color:#fff;border:0;
+  border-radius:999px;padding:15px 32px;font-family:var(--cute);font-size:20px;box-shadow:0 14px 28px rgba(124,74,158,.35)}
+.go-btn:hover{background:var(--grape-d)}
+.go-btn .arr{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+body.no-motion .go-btn .arr{animation:none}
+.src-note{font-size:12.5px;color:var(--muted);line-height:1.8;margin:22px auto 0;max-width:44em;text-align:center}
+
+/* wavy divider */
+.wave{display:block;width:100%;height:34px;margin:34px 0 -6px}
+
+/* ---------- chapter head ---------- */
+.ch-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:8px}
+.ch-ico{flex:none;width:66px;height:66px;border-radius:22px;display:grid;place-items:center;transform:rotate(-4deg);
+  box-shadow:0 10px 22px rgba(95,53,125,.14)}
+.ch-ico svg{width:38px;height:38px}
+.ch-ico.c1{background:var(--pink-l)} .ch-ico.c2{background:var(--soda-l)}
+.ch-ico.c3{background:var(--peach-l)} .ch-ico.c4{background:var(--grape-l)}
+.ch-ico.c5{background:var(--sky-l)} .ch-ico.c6{background:#fff3c9}
+.step{display:inline-block;font-size:13px;font-weight:900;padding:5px 14px;border-radius:999px;transform:rotate(-1.5deg)}
+.step.c1{background:var(--pink-l);color:#c2436f}.step.c2{background:var(--soda-l);color:#0d7a6e}
+.step.c3{background:var(--peach-l);color:#c26a1e}.step.c4{background:var(--grape-l);color:var(--grape-d)}
+.step.c5{background:var(--sky-l);color:#2b6ea3}.step.c6{background:#fff3c9;color:#a97600}
+h2.title{font-family:var(--cute);font-weight:400;font-size:clamp(36px,6.6vw,58px);line-height:1.25;margin:10px 0 10px;color:var(--ink)}
+h2.title .hl{color:var(--grape)} h2.title .hl2{color:var(--soda)} h2.title .hl3{color:var(--pink)}
+.lead{font-size:16.5px;line-height:1.9;color:#5c4a75;max-width:42em;margin:0 0 30px}
+.lead b{color:var(--grape-d);background:linear-gradient(transparent 62%,#ffe29a 62%)}
+
+/* ---------- chart card ---------- */
+.card{background:var(--card);border-radius:32px;padding:30px 30px 26px;box-shadow:0 18px 40px rgba(95,53,125,.11)}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.card-head .t{font-weight:900;font-size:16px}
+.card-head .t small{display:block;color:var(--muted);font-weight:500;font-size:12.5px;margin-top:3px}
+.toggle{display:flex;background:var(--grape-l);border-radius:999px;padding:4px}
+.toggle button{background:none;border:0;border-radius:999px;padding:8px 20px;font-weight:900;font-size:14px;color:var(--muted)}
+.toggle button.on{background:#fff;color:var(--grape-d);box-shadow:0 4px 12px rgba(95,53,125,.18)}
+.chart-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:34px;align-items:start}
+.bars{display:flex;flex-direction:column;gap:5px}
+.bar-row{display:grid;grid-template-columns:118px 1fr 66px;align-items:center;gap:12px;background:none;border:0;
+  padding:7px 10px;text-align:left;width:100%;border-radius:16px}
+.bar-row:hover{background:#faf5ff}
+.bar-row.sel{background:var(--grape-l)}
+.bar-row .bl{font-weight:700;font-size:14.5px;line-height:1.35}
+.bar-row.sel .bl{font-weight:900;color:var(--grape-d)}
+.track{height:22px;background:#f1eaf9;border-radius:999px;overflow:hidden;display:block}
+.fill{height:100%;width:0;border-radius:999px;background:var(--grape);transition:width 1s cubic-bezier(.2,.8,.25,1)}
+.fill.s{background:var(--soda)} .fill.p{background:var(--pink)} .fill.o{background:var(--peach)} .fill.b{background:var(--sky)}
+body.no-motion .fill{transition:none}
+.bar-row .bv{font-family:var(--cute);font-size:19px;text-align:right;color:var(--grape)}
+.bar-row .bv.s{color:#0d9a8a}.bar-row .bv.p{color:#e05a84}.bar-row .bv.o{color:#e07f35}.bar-row .bv.b{color:#2f83c4}
+.hint{font-size:12.5px;color:var(--muted);margin-top:14px;text-align:center}
+
+/* detail sticky note */
+.detail{background:#fff8dd;border-radius:8px 8px 26px 8px;padding:30px 26px 24px;transform:rotate(1.4deg);
+  box-shadow:0 16px 32px rgba(160,120,20,.16);position:sticky;top:140px}
+.detail .rank{display:inline-block;background:#fff;color:#a97600;font-size:12px;font-weight:900;
+  padding:4px 12px;border-radius:999px}
+.detail .dn{font-family:var(--cute);font-size:clamp(54px,7vw,76px);line-height:1.15;color:var(--grape)}
+.detail .dn.s{color:#0d9a8a}.detail .dn.p{color:#e05a84}.detail .dn.o{color:#e07f35}.detail .dn.b{color:#2f83c4}
+.detail .dl{font-size:19px;font-weight:900;margin-bottom:8px}
+.detail p{color:#6d5b3a;line-height:1.85;font-size:14.5px;margin:0}
+.detail p b{color:var(--grape-d)}
+.note{font-size:13px;color:var(--muted);line-height:1.85;margin:24px 8px 0}
+.note b{color:var(--grape)}
+.next-row{text-align:center;margin-top:30px}
+.next-btn{background:#fff;border:2px dashed var(--lav);color:var(--grape-d);border-radius:999px;
+  padding:12px 28px;font-weight:900;font-size:15px}
+.next-btn:hover{background:var(--grape-l)}
+
+/* budget soda segments */
+.stack{display:flex;height:58px;border-radius:999px;overflow:hidden;box-shadow:inset 0 0 0 2px #fff,0 10px 24px rgba(95,53,125,.14)}
+.stack button{border:0;padding:0;color:#fff;font-family:var(--cute);font-size:16px;min-width:0;transition:filter .2s}
+.stack button:hover{filter:brightness(1.13)}
+.stack button.sel{box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 6px var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.legend button{background:#faf5ff;border:2px solid transparent;border-radius:999px;padding:8px 15px;
+  font-weight:700;font-size:13.5px;display:flex;gap:8px;align-items:center;color:var(--ink)}
+.legend button.sel{border-color:var(--grape);background:#fff;font-weight:900}
+.legend i{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+.budget-detail{display:flex;gap:24px;align-items:center;margin-top:26px;background:var(--grape-l);
+  border-radius:26px;padding:24px 28px;flex-wrap:wrap}
+.budget-detail .dn{font-family:var(--cute);font-size:62px;line-height:1;color:var(--grape)}
+.budget-detail p{flex:1;min-width:210px;line-height:1.85;margin:0;font-size:15px;color:#5c4a75}
+.budget-detail p b{color:var(--grape-d);font-size:17px}
+
+/* supplement */
+.supp{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.supp>div{border-radius:30px;padding:30px 30px 26px;box-shadow:0 16px 34px rgba(95,53,125,.10)}
+.supp .left{background:var(--sky-l);transform:rotate(-.7deg)}
+.supp .right{background:var(--pink-l);transform:rotate(.7deg)}
+.supp h3{margin:0;font-family:var(--cute);font-weight:400;font-size:25px}
+.supp .src{font-size:12.5px;color:#7a6a92;line-height:1.75;margin:6px 0 20px}
+.supp .n{font-family:var(--cute);font-size:50px;line-height:1.15;color:#2f83c4}
+.supp .n.g{color:#e05a84}
+.supp .nl{font-weight:700;margin-bottom:16px;font-size:14.5px}
+.mini{display:flex;flex-direction:column;gap:13px}
+.mini .m{display:grid;grid-template-columns:1fr 72px;gap:10px;align-items:center;font-size:14px;font-weight:700}
+.mini .m b{font-family:var(--cute);font-weight:400;font-size:18px;text-align:right;color:#e05a84}
+.mini .track{height:13px;grid-column:1/-1;margin-top:-7px;background:rgba(255,255,255,.75)}
+.mini .fill{background:var(--pink)}
+
+/* conclusion */
+.concl{margin:70px 0 10px;background:var(--grape);border-radius:40px;color:#fff;
+  padding:56px 36px 44px;position:relative;overflow:hidden;text-align:center;
+  box-shadow:0 26px 52px rgba(95,53,125,.32)}
+.concl .dots{position:absolute;inset:0;opacity:.35;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.5) 2px,transparent 2.4px);background-size:34px 34px}
+.concl>*{position:relative;z-index:2}
+.concl .step{background:rgba(255,255,255,.22);color:#fff}
+.concl h2{font-family:var(--cute);font-weight:400;font-size:clamp(38px,7vw,62px);line-height:1.3;margin:16px 0 12px}
+.concl h2 .hl{color:#ffd66e}
+.concl .lead{color:#eadcfb;margin:0 auto 34px;text-align:center}
+.concl .lead b{color:#fff;background:linear-gradient(transparent 62%,rgba(255,127,165,.65) 62%)}
+.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;text-align:center}
+.podium>div{background:#fff;color:var(--ink);border-radius:28px;padding:28px 20px 22px;position:relative}
+.podium>div:nth-child(1){transform:rotate(-1.4deg)}
+.podium>div:nth-child(2){transform:rotate(1deg) translateY(10px)}
+.podium>div:nth-child(3){transform:rotate(-.8deg)}
+.podium .medal{position:absolute;top:-18px;left:50%;transform:translateX(-50%);width:40px;height:40px;border-radius:50%;
+  display:grid;place-items:center;font-family:var(--cute);font-size:19px;color:#fff;box-shadow:0 8px 16px rgba(0,0,0,.18)}
+.podium>div:nth-child(1) .medal{background:var(--sun);color:#8a6100}
+.podium>div:nth-child(2) .medal{background:var(--soda)}
+.podium>div:nth-child(3) .medal{background:var(--pink)}
+.podium .n{font-family:var(--cute);font-size:clamp(42px,6vw,58px);line-height:1.15;margin-top:8px}
+.podium>div:nth-child(1) .n{color:var(--grape)}
+.podium>div:nth-child(2) .n{color:#0d9a8a}
+.podium>div:nth-child(3) .n{color:#e05a84}
+.podium .lab{font-weight:900;font-size:17px}
+.podium p{color:var(--muted);line-height:1.75;font-size:13.5px;margin:6px 0 0}
+.concl .final{font-family:var(--cute);font-size:clamp(20px,3.6vw,28px);line-height:1.7;margin:40px auto 6px;max-width:26em}
+.concl .final b{color:#ffd66e;font-weight:400}
+.concl .back{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:999px;
+  padding:12px 28px;font-weight:900;font-size:14.5px;margin-top:18px}
+.concl .back:hover{background:rgba(255,255,255,.3)}
+
+/* sources as sticky notes */
+.sources{padding:56px 0 20px}
+.sources h2{font-family:var(--cute);font-weight:400;font-size:36px;text-align:center;margin:0 0 8px}
+.sources .sub{text-align:center;color:var(--muted);font-size:14px;margin:0 0 34px}
+.src-list{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.src-list>div{border-radius:8px 8px 26px 8px;padding:32px 24px 22px;box-shadow:0 14px 28px rgba(95,53,125,.10)}
+.src-list>div:nth-child(1){background:#fff3c9;transform:rotate(-1.2deg)}
+.src-list>div:nth-child(2){background:var(--soda-l);transform:rotate(1deg)}
+.src-list>div:nth-child(3){background:var(--pink-l);transform:rotate(-.7deg)}
+.src-list .tag{display:inline-block;background:#fff;font-size:12px;font-weight:900;padding:4px 12px;border-radius:999px;color:var(--grape-d)}
+.src-list h3{margin:12px 0 8px;font-size:16px;line-height:1.6}
+.src-list p{color:#6d5b82;font-size:13px;line-height:1.85;margin:0}
+details.read{background:#fff;border:2px dashed var(--lav);border-radius:28px;margin-top:32px}
+details.read summary{padding:20px 26px;font-weight:900;font-size:16px;cursor:pointer;list-style:none;
+  display:flex;justify-content:space-between;align-items:center;min-height:60px}
+details.read summary::-webkit-details-marker{display:none}
+details.read summary::after{content:"＋";font-size:20px;color:var(--grape)}
+details.read[open] summary::after{content:"－"}
+details.read ul{margin:0;padding:0 26px 24px 46px;line-height:2.05;font-size:14.5px;color:#5c4a75}
+footer{text-align:center;padding:38px 0 52px;color:var(--muted);font-size:13.5px;line-height:2}
+footer .sig{font-family:var(--cute);font-size:20px;color:var(--grape-d)}
+#toTop{position:fixed;right:16px;z-index:65;
+  bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--grape);color:#fff;border:0;border-radius:999px;padding:13px 20px;
+  font-weight:900;font-size:14px;box-shadow:0 14px 28px rgba(95,53,125,.35);
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#toTop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:820px){
+  header.top{top:24px;padding:0 10px}
+  .nav-pill{border-radius:26px;padding:8px}
+  .brand{font-size:17px}
+  .nav-pill .chip{padding:6px 8px;font-size:12.5px}
+  .motion-btn{margin-left:0;padding:7px 11px;font-size:12.5px}
+  section{padding:48px 0 22px;scroll-margin-top:150px}
+  .cover{padding:48px 22px 34px;border-radius:30px}
+  .bubbles{grid-template-columns:1fr;gap:26px}
+  .stickies{grid-template-columns:1fr;gap:16px}
+  .ch-head{gap:14px}
+  .ch-ico{width:54px;height:54px;border-radius:18px}
+  .ch-ico svg{width:31px;height:31px}
+  .card{padding:24px 18px 20px;border-radius:26px}
+  .chart-grid{grid-template-columns:1fr;gap:24px}
+  .detail{position:static;order:-1}
+  .bar-row{grid-template-columns:96px 1fr 60px;gap:9px;padding:7px 6px}
+  .bar-row .bl{font-size:13.5px}
+  .supp{grid-template-columns:1fr}
+  .podium{grid-template-columns:1fr;gap:26px}
+  .podium>div:nth-child(2){transform:rotate(1deg)}
+  .src-list{grid-template-columns:1fr;gap:26px}
+  .concl{padding:48px 22px 38px;border-radius:32px}
+  .stack button{font-size:13px}
+}
+</style>
+</head>
+<body>
+<div id="route" aria-hidden="true">
+  <div class="line"></div><div class="done" id="routeDone"></div>
+  <div id="plane"><svg viewBox="0 0 32 24"><path d="M2 13 L30 3 L20 21 L15 15 Z" fill="#7c4a9e"/><path d="M15 15 L30 3" stroke="#fff" stroke-width="1.6"/></svg></div>
+</div>
+
+<header class="top">
+  <nav class="nav-pill" aria-label="旅行手账目录">
+    <span class="brand">去哪儿<i>？</i></span>
+    <span id="chips" style="display:contents"></span>
+    <button class="motion-btn" id="motionBtn" aria-pressed="true"><span class="bub"></span><span id="motionLab">动效开着呢</span></button>
+  </nav>
+</header>
+
+<main>
+<!-- 封面 -->
+<section class="hero" id="cover" data-ch="0">
+  <div class="cover tape lav rv">
+    <svg class="cloud" style="top:26px;left:4%;width:92px" viewBox="0 0 100 44" aria-hidden="true"><path d="M22 40a14 14 0 1 1 4-27 18 18 0 0 1 34-4 13 13 0 1 1 16 31Z" fill="#efe3fa"/></svg>
+    <svg class="cloud" style="top:64px;right:5%;width:70px;animation-delay:-4s" viewBox="0 0 100 44" aria-hidden="true"><path d="M22 40a14 14 0 1 1 4-27 18 18 0 0 1 34-4 13 13 0 1 1 16 31Z" fill="#d9f4ef"/></svg>
+    <svg class="scene" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+      <circle cx="880" cy="42" r="30" fill="#ffd66e"/>
+      <path d="M0 200 L180 70 L320 160 L480 40 L640 150 L800 70 L1000 170 L1000 200Z" fill="#d9c2f2"/>
+      <path d="M0 200 L240 110 L420 185 L620 95 L820 180 L1000 120 L1000 200Z" fill="#a8e0d4"/>
+      <path d="M120 60 q60-34 130-6 M640 44 q56-30 118-4" stroke="#7c4a9e" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="1 10"/>
+    </svg>
+    <span class="hello">暑假旅行手账 · 翻开看看</span>
+    <h1><span class="mark">年轻人</span>去哪儿<span class="q">？</span></h1>
+    <div class="sub">全国大学生旅游偏好图鉴 <span>· 葡萄汽水味</span></div>
+    <p class="who">叶子欣 · 顾乡 的数据可视化课程作品<br>跟着 2,638 位大学生的暑假，一起出发</p>
+  </div>
+
+  <div class="bubbles watch">
+    <div class="bubble a">
+      <span class="sticker floaty"><svg viewBox="0 0 48 48" fill="none" stroke="#7c4a9e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 40 L18 14 L27 29 L33 20 L44 40Z"/><circle cx="37" cy="10" r="4" fill="#ffc94d" stroke="none"/></svg></span>
+      <div class="n" data-count="46.9" data-dec="1" data-suffix="%">0%</div>
+      <div class="lab">选了自然风光胜地</div>
+      <p>目的地类型第一名（多选）。山水，就是暑假的答案。</p>
+    </div>
+    <div class="bubble b">
+      <span class="sticker floaty" style="animation-delay:-1.6s"><svg viewBox="0 0 48 48" fill="none" stroke="#4aa8e0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 42V16M24 42V8M38 42V22"/><path d="M4 42h40"/></svg></span>
+      <div class="n" data-count="28.8" data-dec="1" data-suffix="%">0%</div>
+      <div class="lab">选了热门都市</div>
+      <p>只排第四（多选）。繁华大都市，不再是默认选项。</p>
+    </div>
+  </div>
+
+  <div class="stickies watch">
+    <div class="sticky"><div class="n" data-count="77" data-prefix="+" data-suffix="%">+0%</div><p>出境游人次同比增长<br>想走远的人变多了</p></div>
+    <div class="sticky"><div class="n" data-count="6" data-prefix="+" data-suffix="%">+0%</div><p>人均花费同比增长<br>花得只多了一点点</p></div>
+    <div class="sticky"><div class="n" data-count="2.9" data-dec="1" data-suffix=" 天">0 天</div><p>平均行程时长<br>短途快闪是常态</p></div>
+  </div>
+
+  <p class="hero-lead rv">不挤热门都市，先去看山水。这本手账按一次旅行的顺序翻：<b>刷到心动的地方 → 定目的地 → 算预算 → 收行李 → 住下来</b>，最后回来算账，直接回答——年轻人到底爱去哪？</p>
+  <button class="go-btn rv" data-goto="s1">出发啦 <span class="arr">↓</span></button>
+  <p class="src-note rv">核心数据来自天猫校园、飞猪旅行、MobTech 研究院、库润数据《2025 大学生暑期出游趋势》，样本 N=2,638，暑期出行口径。图表都可以点一点，大数字会跟着变。</p>
+</section>
+
+<div id="chapters"></div>
+
+<!-- 结论 -->
+<div class="concl watch" id="s8" data-ch="8">
+  <div class="dots"></div>
+  <span class="step">回来算账 · 结论</span>
+  <h2>所以，年轻人<br>到底爱去<span class="hl">哪</span>？</h2>
+  <p class="lead">答案很清楚：<b>最爱自然风光胜地</b>，其次是传统文化古城和美食名城。他们不爱挤热门都市，更愿意花 1000—3000 元，去看山水、逛古城、吃美食。</p>
+  <div class="podium">
+    <div><span class="medal">1</span><div class="n" data-count="46.9" data-dec="1" data-suffix="%">0%</div><div class="lab">自然风光胜地</div><p>第一名，领先第二名 7.6 个百分点。山水，是暑假的第一选择。</p></div>
+    <div><span class="medal">2</span><div class="n" data-count="39.3" data-dec="1" data-suffix="%">0%</div><div class="lab">传统文化古城</div><p>第二名。老街、古建、地方故事，排在热门都市前面。</p></div>
+    <div><span class="medal">3</span><div class="n" data-count="30.9" data-dec="1" data-suffix="%">0%</div><div class="lab">美食名城</div><p>第三名。一座城好不好吃，本身就是去的理由。</p></div>
+  </div>
+  <p class="final">这一代大学生的暑假，不在人潮里打卡，<b>在山水、古城和饭桌上</b>——预算不多，2.9 天，也要出发。</p>
+  <button class="back" data-goto="cover">↑ 回到手账封面</button>
+</div>
+
+<!-- 来源 -->
+<div class="sources" id="sources">
+  <h2 class="rv">数据从哪儿来</h2>
+  <p class="sub rv">三张便签贴好，口径写清楚，不混着算</p>
+  <div class="src-list rv">
+    <div class="tape"><span class="tag">核心源</span><h3>《2025 大学生暑期出游趋势》</h3><p>天猫校园、飞猪旅行、MobTech 研究院、库润数据联合发布。样本 N=2,638，暑期出行口径。这本手账的主要章节都来自这一份。</p></div>
+    <div class="tape mint"><span class="tag">补充源 · 全国口径</span><h3>《2024 年度国内旅游数据情况》</h3><p>文化和旅游部，2025 年 1 月 22 日发布。全国居民口径，不是大学生样本，只用来看大盘背景。</p></div>
+    <div class="tape pink"><span class="tag">补充源 · 青年样本</span><h3>《00 后暑期旅游样本调查》</h3><p>第一财经，2025 年 8 月 9 日。数百名 00 后受访者，非全大学生，只作青年趋势印证，不与核心样本合并。</p></div>
+  </div>
+  <details class="read rv">
+    <summary>怎样读这些数</summary>
+    <ul>
+      <li>本页使用第三方公开数据，不是团队自己采样的问卷；样本为 2025 年暑期出行的大学生（N=2,638）。</li>
+      <li>标注「多选」的题目，每人可以选多项，各选项百分比相加可以超过 100%，不要按份额理解。</li>
+      <li>目的地一章是「类型」排行（自然风光、古城、美食名城……），不是城市排名。</li>
+      <li>补充源与核心源口径不同：文旅部是全国居民，第一财经是 00 后样本，三者不合并计算，只互相印证。</li>
+      <li>住宿服务一章中带「约」的数字为原报告约数，读的时候留一点余地。</li>
+    </ul>
+  </details>
+</div>
+
+<footer>
+  <div class="sig">年轻人去哪儿？</div>
+  全国大学生旅游偏好图鉴 · 叶子欣 / 顾乡<br>
+  数据可视化课程作品 · 手账合上，下次旅行见
+</footer>
+</main>
+<script>
+var CH=[
+ {id:"cover",name:"封面"},
+ {id:"s1",name:"先刷到"},
+ {id:"s2",name:"去哪儿"},
+ {id:"s3",name:"钱包"},
+ {id:"s4",name:"分钱"},
+ {id:"s5",name:"行李箱"},
+ {id:"s6",name:"住下来"},
+ {id:"s7",name:"看大盘"},
+ {id:"s8",name:"结论"}
+];
+var ICONS={
+ phone:'<svg viewBox="0 0 48 48" fill="none" stroke="#e05a84" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="5" width="20" height="38" rx="5"/><path d="M21 37h6"/><path d="M24 14l2.2 4.4 4.8.7-3.5 3.4.8 4.8L24 25l-4.3 2.3.8-4.8-3.5-3.4 4.8-.7Z" fill="#ffc94d" stroke="none"/></svg>',
+ mountain:'<svg viewBox="0 0 48 48" fill="none" stroke="#0d9a8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 40 L18 14 L27 29 L33 20 L44 40Z"/><circle cx="37" cy="10" r="4" fill="#ffc94d" stroke="none"/></svg>',
+ wallet:'<svg viewBox="0 0 48 48" fill="none" stroke="#e07f35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="13" width="36" height="26" rx="7"/><path d="M6 20h36"/><circle cx="35" cy="30" r="2.6" fill="#e07f35" stroke="none"/><path d="M14 13V9a3 3 0 0 1 3-3h14"/></svg>',
+ pie:'<svg viewBox="0 0 48 48" fill="none" stroke="#7c4a9e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="26" r="16"/><path d="M22 26V10M22 26l13 9"/><path d="M31 6a16 16 0 0 1 11 11H31Z" fill="#d9c2f2"/></svg>',
+ suitcase:'<svg viewBox="0 0 48 48" fill="none" stroke="#2f83c4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="16" width="32" height="24" rx="6"/><path d="M18 16v-4a6 6 0 0 1 12 0v4M8 27h32"/><circle cx="17" cy="43" r="2" fill="#2f83c4" stroke="none"/><circle cx="31" cy="43" r="2" fill="#2f83c4" stroke="none"/></svg>',
+ bed:'<svg viewBox="0 0 48 48" fill="none" stroke="#c98a00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38V20M6 31h36v7M6 31c6-6 12-8 18-8h18"/><circle cx="15" cy="24" r="4"/></svg>',
+ chart:'<svg viewBox="0 0 48 48" fill="none" stroke="#e05a84" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 42V8M8 42h34"/><path d="M15 34l8-9 6 5 9-13"/><path d="M31 17h7v7"/></svg>'
+};
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(reduced)document.body.classList.add("no-motion");
+
+function gotoId(id){
+  var el=document.getElementById(id);if(!el)return;
+  el.scrollIntoView({behavior:document.body.classList.contains("no-motion")?"auto":"smooth"});
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-goto]");if(t)gotoId(t.getAttribute("data-goto"));
+});
+
+/* nav chips */
+var chips=document.getElementById("chips");
+chips.innerHTML=CH.map(function(c,i){
+  return '<button class="chip" data-goto="'+c.id+'" data-i="'+i+'">'+c.name+'</button>';
+}).join("");
+
+/* motion toggle */
+var mBtn=document.getElementById("motionBtn"),mLab=document.getElementById("motionLab");
+function syncMotion(){
+  var off=document.body.classList.contains("no-motion");
+  mLab.textContent=off?"动效关啦":"动效开着呢";mBtn.setAttribute("aria-pressed",String(!off));
+  if(off){document.querySelectorAll(".rv").forEach(function(el){el.classList.add("in")});
+    document.querySelectorAll(".fill").forEach(function(f){f.style.width=f.dataset.w+"%"});
+    document.querySelectorAll("[data-count]").forEach(function(el){setCount(el,parseFloat(el.dataset.count))});}
+}
+mBtn.addEventListener("click",function(){document.body.classList.toggle("no-motion");syncMotion();});
+
+/* count up */
+function setCount(el,v){
+  el.textContent=(el.dataset.prefix||"")+v.toFixed(parseInt(el.dataset.dec||"0"))+(el.dataset.suffix||"");
+}
+function countUp(el){
+  var target=parseFloat(el.dataset.count);
+  if(document.body.classList.contains("no-motion")){setCount(el,target);return;}
+  var t0=null,dur=1100;
+  function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/dur);var e=1-Math.pow(1-p,3);
+    setCount(el,target*e);if(p<1)requestAnimationFrame(step);}
+  requestAnimationFrame(step);
+}
+
+/* ---------- chart data (verified, do not invent) ---------- */
+var INFO=[
+ ["社交媒体",72.4,"七成人靠刷到决定去哪。种草，是这一代的旅行社。"],
+ ["旅游服务平台",59.1,"近六成人上平台比价订票——先被种草，再去下单。"],
+ ["熟人推荐",38.0,"朋友去过的地方最可信，口碑仍然管用。"],
+ ["AI 工具",34.7,"超过三分之一的人让 AI 帮忙做攻略，新习惯已经成形。"],
+ ["搜索引擎",25.9,"主动搜索还在，但已经排在社交与 AI 之后。"],
+ ["传统广告",4.6,"广告几乎失效：不到 5% 的人靠它决定目的地。"],
+ ["旅游书籍 / 杂志",2.7,"纸质攻略垫底。信息入口，已经彻底换代。"]
+];
+var DEST=[
+ ["自然风光胜地",46.9,"第一名。近一半的人把暑假交给了山水——这是整本手账的答案起点。"],
+ ["传统文化古城",39.3,"第二名。老街与古建排在都市前面，年轻人愿意为故事和地方感走一趟。"],
+ ["美食名城",30.9,"第三名。好吃本身就是目的地，为一口吃的出发并不丢人。"],
+ ["热门都市",28.8,"只排第四。繁华大都市不再是默认选项，挤和贵都在劝退。"],
+ ["小众县城",18.1,"近两成人主动选小众县城，避开人潮、寻找没被打卡过的地方。"],
+ ["本地游",13.8,"不出远门也算旅行。家门口的周末，同样被认真对待。"],
+ ["出国游",11.8,"占比不高，但出境人次同比增长 77%——想走远的人，正在快速变多。"]
+];
+var SPEND=[
+ ["1000 元以下",9.9],["1000–2000 元",25.4],["2000–3000 元",23.4],
+ ["3000–4000 元",10.5],["4000–5000 元",17.0],["5000 元以上",13.8]
+];
+var BUDGET=[
+ ["均衡分配",36,"#7c4a9e","最多人选择把钱摊匀：交通、住宿、吃喝玩乐都不偏科。计划感，是这一代的省钱方式。"],
+ ["优先交通住宿",19,"#1fb6a6","近两成人先保住「能到、能睡」，剩下的再说。安全感排在体验前面。"],
+ ["行前装备",11,"#4aa8e0","出发前先买齐装备，钱花在路上之前。"],
+ ["独特体验",9,"#ff7fa5","愿意为一次特别的体验付费，哪怕其他地方省一点。"],
+ ["特色美食",9,"#ff9e5e","预算直接留给吃——和美食名城排第三互相印证。"],
+ ["无明确计划",9,"#b48ce6","说走就走型。没有计划，也是一种计划。"],
+ ["学生证 / 拼单省钱",7,"#5f357d","把学生身份用足：门票折扣、拼单拼房，省下的就是赚到的。"]
+];
+var PACK=[
+ ["数码拍摄",63.8,"第一名。出门先保证能拍——记录和分享，是旅行的一部分。"],
+ ["一次性用品",52.4,"过半人买一次性用品，轻装、卫生、不用洗。"],
+ ["穿搭",49.8,"近半人为旅行专门准备衣服，出片需要造型。"],
+ ["食饮",47.4,"路上吃的喝的提前备好，预算和胃都受控。"],
+ ["个护",44.9,"洗护防晒不将就，旅行也要维持日常状态。"],
+ ["药品",42.0,"四成人带药出发，安全意识比想象中强。"],
+ ["收纳",39.8,"收纳用品近四成——行李箱也要讲秩序。"],
+ ["妆造",12.9,"专门做妆造的只有一成多，多数人还是以舒服为主。"]
+];
+var STAY=[
+ ["餐厅 / 自助餐",68,"约","近七成人看重住处能不能好好吃饭。住得好，先从吃得好开始。"],
+ ["免费接送",43,"约","四成多人要接送服务——拖着行李找路，是最想被省掉的环节。"],
+ ["游乐设施",35,"","三分之一的人希望住处本身就能玩，不只是睡觉的地方。"],
+ ["温泉泡汤",32.5,"约","泡汤是放松的具象化，和「为解压出行」的趋势对得上。"],
+ ["智能家居",32.5,"约","智能设备进房间，年轻人对住宿的期待跟着日常习惯走。"]
+];
+var COLORS=["","s","p","o","b","","s","p"];
+
+function barChart(mountId,detailId,data,opts){
+  opts=opts||{};
+  var mount=document.getElementById(mountId),detail=document.getElementById(detailId);
+  var max=opts.max||Math.max.apply(null,data.map(function(d){return d[1]}));
+  mount.innerHTML=data.map(function(d,i){
+    var c=COLORS[i%COLORS.length];
+    return '<button class="bar-row" data-i="'+i+'" aria-label="'+d[0]+' '+(d[2]==="约"?"约":"")+d[1]+'%">'+
+      '<span class="bl">'+d[0]+'</span>'+
+      '<span class="track"><span class="fill '+c+'" data-w="'+(d[1]/max*100)+'" style="display:block"></span></span>'+
+      '<span class="bv '+c+'">'+(d[2]==="约"?"约":"")+d[1]+'%</span></button>';
+  }).join("");
+  var rows=mount.querySelectorAll(".bar-row");
+  function select(i,animateNum){
+    rows.forEach(function(r,j){r.classList.toggle("sel",j===i)});
+    var d=data[i],c=COLORS[i%COLORS.length];
+    var note=opts.note?opts.note(d,i,data):(d[3]||d[2]||"");
+    if(typeof note!=="string")note="";
+    detail.innerHTML='<span class="rank">第 '+(i+1)+' 位 · 共 '+data.length+' 项</span>'+
+      '<div class="dn '+c+'" data-count="'+d[1]+'" data-dec="'+(String(d[1]).indexOf(".")>-1?1:0)+'" data-prefix="'+(d[2]==="约"?"约":"")+'" data-suffix="%">0%</div>'+
+      '<div class="dl">'+d[0]+'</div><p>'+note+'</p>';
+    var num=detail.querySelector("[data-count]");
+    if(animateNum===false)setCount(num,d[1]);else countUp(num);
+  }
+  rows.forEach(function(r){r.addEventListener("click",function(){select(parseInt(r.dataset.i))})});
+  select(opts.start||0,false);
+  return {select:select,mount:mount};
+}
+
+/* ---------- build chapters: one trip, page by page ---------- */
+function wave(color){
+  return '<svg class="wave" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true">'+
+    '<path d="M0 18 Q62 2 125 18 T250 18 T375 18 T500 18 T625 18 T750 18 T875 18 T1000 18" fill="none" stroke="'+color+'" stroke-width="5" stroke-linecap="round"/></svg>';
+}
+function head(icon,cls,step,title,lead){
+  return '<div class="ch-head rv"><div class="ch-ico '+cls+'">'+ICONS[icon]+'</div>'+
+    '<div><span class="step '+cls+'">'+step+'</span><h2 class="title">'+title+'</h2></div></div>'+
+    '<p class="lead rv">'+lead+'</p>';
+}
+function nextBtn(i,label){
+  return '<div class="next-row rv"><button class="next-btn" data-goto="'+CH[i].id+'">翻到下一页：'+label+' ↓</button></div>';
+}
+function chartCard(id,label,sub,extraHead){
+  return '<div class="card tape rv"><div class="card-head"><span class="t">'+label+'<small>'+sub+'</small></span>'+(extraHead||"")+'</div>'+
+   '<div class="chart-grid watch"><div><div class="bars" id="bars-'+id+'"></div>'+
+   '<p class="hint">点一点任意一行，右边的便签会换成它</p></div>'+
+   '<div class="detail tape" id="detail-'+id+'"></div></div></div>';
+}
+
+var html="";
+html+=wave("#d9c2f2");
+html+='<section id="s1" data-ch="1">'+head("phone","c1","出发前 · 先刷到",
+  '先刷到，<span class="hl3">再出发</span>',
+  '旅行还没开始，手机先忙起来了。信息从哪里来？<b>社交媒体 72.4%</b> 断层第一，旅游服务平台 59.1% 第二；AI 工具已经有 34.7% 的人在用，而传统广告只剩 4.6%。决定去哪的，不再是广告，是刷到的那条内容。')+
+  chartCard("info","旅行信息来源","多选题 · 每人可以选好几个")+
+  '<p class="note rv">多选题，百分比相加超过 100%。社交媒体比第二名高 13.3 个百分点，是传统广告的 <b>15 倍以上</b>。</p>'+
+  nextBtn(2,"去哪儿")+'</section>';
+
+html+=wave("#a8e0d4");
+html+='<section id="s2" data-ch="2">'+head("mountain","c2","定目的地",
+  '去哪儿？<span class="hl2">先看山水</span>',
+  '目的地类型是多选题，每个人可以选好几个。排在最前面的不是繁华都市，而是<b>自然风光胜地（46.9%）</b>；传统文化古城和美食名城紧随其后，热门都市只排第四。')+
+  chartCard("dest","目的地类型偏好","多选题 · 排的是类型，不是城市名次")+
+  '<p class="note rv">多选题，各选项百分比相加超过 100%，表示「有多少人选了它」，不是份额。</p>'+
+  nextBtn(3,"钱包说就这些")+'</section>';
+
+html+=wave("#ffd9b8");
+html+='<section id="s3" data-ch="3">'+head("wallet","c3","算预算",
+  '钱包说：<span class="hl">就这些</span>',
+  '近一半人（<b>48.8%</b>）单次花费落在 1000–3000 元：1000–2000 元占 25.4%，2000–3000 元占 23.4%。切换到「累计」，可以看花到某个价位为止，一共覆盖了多少人。')+
+  chartCard("spend","单次旅行花费","单选题 · 各档相加为 100%",
+    '<div class="toggle" role="group" aria-label="花费视图切换"><button id="spendShare" class="on">占比</button><button id="spendCum">累计</button></div>')+
+  '<p class="note rv">平均行程 2.9 天、人均花费同比 +6%——短途、克制，但<b>没有取消出发</b>。</p>'+
+  nextBtn(4,"钱怎么分")+'</section>';
+
+html+=wave("#d9c2f2");
+html+='<section id="s4" data-ch="4">'+head("pie","c4","算预算 · 下半场",
+  '钱怎么分？<span class="hl">先摊匀</span>',
+  '预算怎么安排，36% 的人选择<b>均衡分配</b>，19% 优先交通住宿。真正「无明确计划」的只有 9%——这一代出发前，心里大多有一本账。点一点下面的汽水条或小标签。')+
+  '<div class="card tape mint rv"><div class="card-head"><span class="t">预算分配方式<small>单选题 · 合计 100%</small></span></div>'+
+  '<div class="stack watch" id="budgetStack"></div><div class="legend" id="budgetLegend"></div>'+
+  '<div class="budget-detail" id="budgetDetail"></div></div>'+
+  '<p class="note rv">均衡分配 + 优先交通住宿合计 <b>55%</b>，过半人先把行程的骨架搭稳，再谈体验。</p>'+
+  nextBtn(5,"行李箱塞满了")+'</section>';
+
+html+=wave("#bcdcf5");
+html+='<section id="s5" data-ch="5">'+head("suitcase","c5","收行李",
+  '行李箱<span class="hl2">塞满了</span>',
+  '行前买什么，<b>数码拍摄 63.8%</b> 排第一——还没出发，先想好怎么记录。一次性用品、穿搭、食饮紧随其后；专门做妆造的只有 12.9%，舒服比隆重重要。')+
+  chartCard("pack","行前购买品类","多选题 · 出发前先买齐")+
+  '<p class="note rv">药品 42.0%、收纳 39.8% 都不低：这一代的行李箱，装着出片，也装着<b>安全感</b>。</p>'+
+  nextBtn(6,"住下来")+'</section>';
+
+html+=wave("#ffe29a");
+html+='<section id="s6" data-ch="6">'+head("bed","c6","住下来",
+  '住下来，<span class="hl3">先吃饭</span>',
+  '住宿最看重什么服务？<b>餐厅 / 自助餐约 68%</b> 遥遥领先，免费接送约 43% 第二。游乐设施、温泉泡汤、智能家居都在三成上下——住处不只是睡觉的地方。')+
+  chartCard("stay","住宿服务偏好","多选题 · 部分数字为原报告约数")+
+  '<p class="note rv">带「约」的为原报告约数。吃饭和接送排在最前，说明年轻人对住宿的期待很实际：<b>吃好、少折腾</b>。</p>'+
+  nextBtn(7,"抬头看大盘")+'</section>';
+
+html+=wave("#ffc2d4");
+html+='<section id="s7" data-ch="7">'+head("chart","c1","回来之前 · 瞄一眼",
+  '抬头看看<span class="hl">大盘</span>',
+  '把镜头拉远：全国旅游大盘在增长，00 后样本也印证了同一件事——<b>看重性价比、偏爱自然风光、为放松解压而出发</b>。两个补充源口径不同，只作印证，不和大学生样本合并。')+
+  '<div class="supp watch">'+
+   '<div class="left tape mint"><h3>全国大盘 · 文旅部</h3><div class="src">文化和旅游部《2024 年度国内旅游数据情况》· 2025-01-22<br>全国居民口径，非大学生样本</div>'+
+   '<div class="n" data-count="56.15" data-dec="2" data-suffix=" 亿">0</div><div class="nl">2024 年国内出游人次，同比 +14.8%</div>'+
+   '<div class="n g" data-count="5.75" data-dec="2" data-suffix=" 万亿">0</div><div class="nl">国内旅游总花费（元），同比 +17.1%</div></div>'+
+   '<div class="right tape pink"><h3>00 后样本 · 第一财经</h3><div class="src">第一财经《00 后暑期旅游样本调查》· 2025-08-09<br>数百名 00 后，非全大学生，不合并样本</div>'+
+   '<div class="mini" id="miniSupp"></div></div>'+
+  '</div>'+
+  '<p class="note rv">补充源与核心源（N=2,638 大学生暑期样本）口径不同：一个是全国居民，一个是 00 后青年。方向一致——社交平台定目的地、自然风光受欢迎——但数字<b>不能直接相加比较</b>。</p>'+
+  nextBtn(8,"回来算账")+'</section>';
+
+document.getElementById("chapters").innerHTML=html;
+
+/* init charts */
+barChart("bars-info","detail-info",INFO,{max:80});
+barChart("bars-dest","detail-dest",DEST,{max:50,note:function(d,i){
+  var diff=(DEST[0][1]-d[1]).toFixed(1);
+  return d[2]+(i===0?"":"<br><b>与第一名差 "+diff+" 个百分点。</b>");
+}});
+var spendMode="share";
+var cum=[],acc=0;SPEND.forEach(function(d){acc=+(acc+d[1]).toFixed(1);cum.push(acc);});
+function spendData(){
+  return SPEND.map(function(d,i){
+    return [d[0],spendMode==="share"?d[1]:cum[i],
+      spendMode==="share"
+        ? (i===1||i===2?"主流区间：1000–3000 元合计 <b>48.8%</b>，近一半人的单次花费落在这里。"
+           : i===0?"花得最省的一档，不到一成。短途周边游，是他们的省钱方式。"
+           : i===5?"愿意花 5000 元以上的有一成多——预算两极分化，但主流仍在中间。"
+           : "这一档占 "+d[1]+"%。点「累计」可以看花到这一档为止覆盖了多少人。")
+        : "花到「"+d[0]+"」为止，累计覆盖 <b>"+cum[i]+"%</b> 的人。"+(i===2?"也就是说，近六成人单次花费不超过 3000 元。":"")];
+  });
+}
+var spendChart=barChart("bars-spend","detail-spend",spendData(),{max:100,start:1});
+var bShare=document.getElementById("spendShare"),bCum=document.getElementById("spendCum");
+function setSpend(mode){
+  spendMode=mode;
+  bShare.classList.toggle("on",mode==="share");bCum.classList.toggle("on",mode==="cum");
+  var keep=1;
+  spendChart.mount.querySelectorAll(".bar-row").forEach(function(r,i){if(r.classList.contains("sel"))keep=i;});
+  spendChart=barChart("bars-spend","detail-spend",spendData(),{max:100,start:keep});
+  spendChart.mount.querySelectorAll(".fill").forEach(function(f){f.style.width=f.dataset.w+"%";});
+}
+bShare.addEventListener("click",function(){setSpend("share")});
+bCum.addEventListener("click",function(){setSpend("cum")});
+
+barChart("bars-pack","detail-pack",PACK,{max:70});
+barChart("bars-stay","detail-stay",STAY,{max:70,note:function(d){return d[3];}});
+
+/* budget soda segments */
+var stack=document.getElementById("budgetStack"),legend=document.getElementById("budgetLegend"),bDet=document.getElementById("budgetDetail");
+stack.innerHTML=BUDGET.map(function(d,i){
+  return '<button data-i="'+i+'" style="flex:'+d[1]+';background:'+d[2]+'" aria-label="'+d[0]+' '+d[1]+'%">'+d[1]+'%</button>';
+}).join("");
+legend.innerHTML=BUDGET.map(function(d,i){
+  return '<button data-i="'+i+'"><i style="background:'+d[2]+'"></i>'+d[0]+' '+d[1]+'%</button>';
+}).join("");
+function selBudget(i){
+  stack.querySelectorAll("button").forEach(function(b,j){b.classList.toggle("sel",j===i)});
+  legend.querySelectorAll("button").forEach(function(b,j){b.classList.toggle("sel",j===i)});
+  var d=BUDGET[i];
+  bDet.innerHTML='<div class="dn" data-count="'+d[1]+'" data-suffix="%">0%</div><p><b>'+d[0]+'</b><br>'+d[3]+'</p>';
+  countUp(bDet.querySelector("[data-count]"));
+}
+stack.addEventListener("click",function(e){var b=e.target.closest("button");if(b)selBudget(parseInt(b.dataset.i));});
+legend.addEventListener("click",function(e){var b=e.target.closest("button");if(b)selBudget(parseInt(b.dataset.i));});
+selBudget(0);
+
+/* supplement mini bars */
+var SUPP=[["参考社交平台",90.3],["看重性价比",77.61],["偏爱自然风光",75.37],["看重美食体验",68.66],["为放松解压出行",42.54]];
+document.getElementById("miniSupp").innerHTML=SUPP.map(function(d){
+  return '<div class="m"><span>'+d[0]+'</span><b>'+d[1]+'%</b>'+
+   '<span class="track"><span class="fill" data-w="'+d[1]+'" style="display:block"></span></span></div>';
+}).join("");
+
+/* ---------- scroll effects ---------- */
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(!e.isIntersecting)return;
+    e.target.classList.add("in");
+    e.target.querySelectorAll(".fill").forEach(function(f){f.style.width=f.dataset.w+"%";});
+    e.target.querySelectorAll("[data-count]").forEach(function(el){if(!el.dataset.done){el.dataset.done="1";countUp(el);}});
+    io.unobserve(e.target);
+  });
+},{threshold:.16});
+document.querySelectorAll(".rv,.watch").forEach(function(el){io.observe(el)});
+
+/* active chip */
+var chipBtns=chips.querySelectorAll(".chip");
+var cio=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(!e.isIntersecting)return;
+    var i=parseInt(e.target.dataset.ch);
+    chipBtns.forEach(function(b,j){b.classList.toggle("active",j===i)});
+  });
+},{rootMargin:"-35% 0px -55% 0px"});
+document.querySelectorAll("[data-ch]").forEach(function(el){cio.observe(el)});
+
+/* plane progress + toTop */
+var plane=document.getElementById("plane"),routeDone=document.getElementById("routeDone");
+function onScroll(){
+  var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+  var p=max>0?h.scrollTop/max:0;
+  var x=14+p*(window.innerWidth-28);
+  plane.style.left=x+"px";
+  routeDone.style.width=(p*(window.innerWidth-28))+"px";
+}
+window.addEventListener("scroll",onScroll,{passive:true});
+window.addEventListener("resize",onScroll);
+onScroll();
+syncMotion();
+</script>
+</body>
+</html>
